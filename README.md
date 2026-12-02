@@ -31,4 +31,4 @@ I enjoy working on problems where **engineering, product, and user experience in
 
 **Product Engineering · Developer Experience · AI · Web Architecture · Design Systems · Performance · Open Source**
 
-[Website](https://gmds.dev) · [LinkedIn](https://www.linkedin.com/in/gmdsdev)
+[Website](https://gmds.dev) · [LinkedIn](https://www.linkedin.com/in/higuisouza)
