@@ -187,18 +187,26 @@ header.away{transform:translateY(-105%)}
 header:has(:focus-visible){transform:none}
 .brand{display:flex;min-height:44px;align-items:center}
 nav{margin-left:auto}
-nav a{justify-content:center;min-width:44px;position:relative}
+/* Keep generous targets without painting a rectangle around the label. */
+nav a{
+ --pad:min(.45em,.7vw);
+ justify-content:center;position:relative;min-width:calc(44px + 2 * var(--pad));
+ padding-inline:var(--pad);margin-inline:calc(-1 * var(--pad));
+ -webkit-tap-highlight-color:transparent;
+}
+nav a:focus-visible{outline-offset:-2px}
 nav a::after,.links a::after,.end>a::after,.case .expand::before{
  content:"";position:absolute;inset:auto 0 .22rem;height:3px;
  background:currentColor;transform:scaleX(0);transform-origin:left;
  clip-path:polygon(0 44%,22% 15%,60% 0,94% 21%,100% 52%,94% 67%,67% 56%,23% 75%,3% 100%);
 }
-nav a[aria-current],a:focus-visible{color:var(--deep)}
-nav a[aria-current]::after,nav a:focus-visible::after,.links a:focus-visible::after,.end>a:focus-visible::after{transform:scaleX(1)}
+nav a::after{inset:auto var(--pad) calc(50% - .83em)}
+nav a[aria-current],nav a:active,a:focus-visible{color:var(--deep)}
+nav a:is([aria-current],:active,:focus-visible)::after,.links a:focus-visible::after,.end>a:focus-visible::after{transform:scaleX(1)}
 #theme{padding:0;display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;margin-right:-.62rem;border-radius:50%;color:var(--ink)}
 #theme svg{width:1.4rem;height:1.4rem}
 .links a,.end>a,.expand{position:relative}
-nav a,.brand,.links a,.end>a,.prose p a,.email a,.case .expand,#jobs summary strong{
+.brand,.links a,.end>a,.prose p a,.email a,.case .expand,#jobs summary strong{
  background-image:linear-gradient(175deg,transparent 3%,var(--pencil) 20%,var(--pencil) 75%,transparent 97%);
  background-size:0% .72em;background-position:0 62%;background-repeat:no-repeat;
 }
@@ -213,14 +221,15 @@ nav a,.brand,.links a,.end>a,.prose p a,.email a,.case .expand,#jobs summary str
 #notice{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 @media(hover:hover){
  nav a:hover::after,.links a:hover::after,.end>a:hover::after,.case summary:hover .expand::before{transform:scaleX(1)}
- nav a:hover,.brand:hover,.links a:hover,.end>a:hover,.prose p a:hover,.email a:hover,.case summary:hover .expand,#jobs summary:hover strong{
+ .brand:hover,.links a:hover,.end>a:hover,.prose p a:hover,.email a:hover,.case summary:hover .expand,#jobs summary:hover strong{
    color:var(--deep);background-size:100% .72em;
  }
- .case summary:hover .case-title,#jobs summary:hover{color:var(--deep)}
+ nav a:hover,.case summary:hover .case-title,#jobs summary:hover{color:var(--deep)}
  #theme:hover{background-color:var(--pencil);color:var(--deep)}
  .link.resume:hover,#copy:hover{color:var(--paper);background:var(--ink)}
 }
-a:active,button:active{background-color:var(--pencil)}
+a:not(header a):active,button:active{background-color:var(--pencil)}
+.brand:active{background-size:100% .72em;color:var(--deep)}
 .case summary:active .expand,#jobs summary:active strong{background-size:100% .72em;color:var(--deep)}
 .landscape,.etch{filter:var(--night-filter);mix-blend-mode:var(--blend)}
 .etch{
