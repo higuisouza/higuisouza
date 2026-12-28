@@ -35,7 +35,7 @@ header,nav,.byline,.byline span,.links,.links a,.link,.email,.section-heading,.e
 header,.section-heading,.end{justify-content:space-between}
 header{min-height:clamp(5.1rem,11vh,6.6rem);border-bottom:1px solid var(--rule)}
 .brand{text-decoration:none;font:700 1.55rem var(--serif);letter-spacing:-.055em}
-nav{gap:clamp(1.65rem,3.3vw,3.25rem);font:1.05rem var(--ui)}
+nav{gap:clamp(.5rem,3.3vw - 1.75rem,1.5rem);font:1.05rem var(--ui)}
 nav a,.links a,.link,.end>a{min-height:2.75rem;display:flex;align-items:center;text-decoration:none}
 h1,h2,p{margin:0;text-wrap:pretty}
 h1,h2{font:700 clamp(3.7rem,5.9vw,5.25rem)/1.04 Display,Georgia,serif;letter-spacing:-.036em;margin-left:-.035em;filter:url(#ink)}
@@ -187,21 +187,22 @@ header.away{transform:translateY(-105%)}
 header:has(:focus-visible){transform:none}
 .brand{display:flex;min-height:44px;align-items:center}
 nav{margin-left:auto}
-/* Keep generous targets without painting a rectangle around the label. */
+/* Reserve the highlight's padding in every state so the labels stay put. */
 nav a{
- --pad:min(.45em,.7vw);
- justify-content:center;position:relative;min-width:calc(44px + 2 * var(--pad));
- padding-inline:var(--pad);margin-inline:calc(-1 * var(--pad));
+ --pad:.875rem;
+ justify-content:center;position:relative;min-width:44px;min-height:max(44px,2.75rem);
+ padding:.5rem var(--pad);border-radius:.25rem;
  -webkit-tap-highlight-color:transparent;
 }
-nav a:focus-visible{outline-offset:-2px}
+nav a:is([aria-current],:active,:focus-visible){background-color:var(--pencil);color:var(--deep)}
+nav a:focus-visible{outline-offset:1px}
 nav a::after,.links a::after,.end>a::after,.case .expand::before{
  content:"";position:absolute;inset:auto 0 .22rem;height:3px;
  background:currentColor;transform:scaleX(0);transform-origin:left;
  clip-path:polygon(0 44%,22% 15%,60% 0,94% 21%,100% 52%,94% 67%,67% 56%,23% 75%,3% 100%);
 }
 nav a::after{inset:auto var(--pad) calc(50% - .83em)}
-nav a[aria-current],nav a:active,a:focus-visible{color:var(--deep)}
+a:focus-visible{color:var(--deep)}
 nav a:is([aria-current],:active,:focus-visible)::after,.links a:focus-visible::after,.end>a:focus-visible::after{transform:scaleX(1)}
 #theme{padding:0;display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;margin-right:-.62rem;border-radius:50%;color:var(--ink)}
 #theme svg{width:1.4rem;height:1.4rem}
@@ -224,7 +225,8 @@ nav a:is([aria-current],:active,:focus-visible)::after,.links a:focus-visible::a
  .brand:hover,.links a:hover,.end>a:hover,.prose p a:hover,.email a:hover,.case summary:hover .expand,#jobs summary:hover strong{
    color:var(--deep);background-size:100% .72em;
  }
- nav a:hover,.case summary:hover .case-title,#jobs summary:hover{color:var(--deep)}
+ nav a:hover{background-color:var(--pencil);color:var(--deep)}
+ .case summary:hover .case-title,#jobs summary:hover{color:var(--deep)}
  #theme:hover{background-color:var(--pencil);color:var(--deep)}
  .link.resume:hover,#copy:hover{color:var(--paper);background:var(--ink)}
 }
@@ -272,6 +274,7 @@ a:not(header a):active,button:active{background-color:var(--pencil)}
  .case summary{grid-template-columns:20% 1fr 7.5rem}
 }
 @media(max-width:850px){
+ nav a{--pad:.625rem}
  .projects,#jobs{--row-inset:.75rem;--row-space:1.15rem;--body-gap:.75rem}
  .projects{--row-space:1.35rem;--body-gap:1rem}
  .case summary{grid-template-columns:1fr auto;row-gap:.5rem;align-items:center}
@@ -287,7 +290,7 @@ a:not(header a):active,button:active{background-color:var(--pencil)}
 }
 @media(max-width:580px){
  header{gap:1rem}
- nav{gap:1rem}
+ nav{gap:.25rem}
  #theme{margin-right:-.72rem}
  #theme svg{width:1.2rem;height:1.2rem}
  .section-heading{margin-bottom:1.55rem}
@@ -302,14 +305,14 @@ a:not(header a):active,button:active{background-color:var(--pencil)}
  .link.resume{margin-top:1.4rem}
 }
 @media(max-width:440px){
- header,nav{gap:.56rem}
+ header{gap:.56rem}
  nav{font-size:.875rem}
  .brand{font-size:1.08rem}
  #theme{margin-right:-.76rem}
 }
 @media(max-width:390px){
  .intro .links{font-size:.875rem}
- nav,header{gap:.37rem}
+ header{gap:.37rem}
  .brand{font-size:1.02rem}
 }
 /* Measure the space for the nav in text units, including enlarged fonts. */
@@ -318,21 +321,19 @@ header,nav,.end,.links,.byline{flex-wrap:wrap}
 header{display:var(--layout,flex);grid-template-columns:1fr auto;padding-top:var(--inset,0)}
 nav{grid-column:1/-1;grid-row:2;width:var(--nav-width,auto);justify-content:space-between}
 #theme{grid-column:2;grid-row:1}
-@container (max-width:20.25em){
+@container (max-width:24em){
  header{--layout:grid;--inset:.3rem;--nav-width:100%}
  .brand{font-size:1.17rem}
-}
-/* Larger breakpoints use larger type and wider gaps between links. */
-@media(min-width:391px){
- @container (max-width:21.5em){header{--layout:grid;--inset:.3rem;--nav-width:100%}}
+ nav{gap:.25rem}
 }
 @media(min-width:441px){
- @container (max-width:24em){header{--layout:grid;--inset:.3rem;--nav-width:100%}}
+ @container (max-width:27em){header{--layout:grid;--inset:.3rem;--nav-width:100%}}
 }
 @media(min-width:581px){
- @container (max-width:29em){header{--layout:grid;--inset:.3rem;--nav-width:100%}}
+ @container (max-width:32em){header{--layout:grid;--inset:.3rem;--nav-width:100%}}
 }
 @container (max-width:16.5em){
+ nav a{--pad:.375rem}
  .byline .divider{display:none}
  .byline{align-items:flex-start;flex-direction:column}
  #jobs summary small{grid-column:1 / 3;grid-row:3}
